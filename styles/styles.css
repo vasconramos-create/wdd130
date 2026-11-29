@@ -4,10 +4,6 @@
     box-sizing: border-box;
 }
 
-main {
-    max-width: 840px;
-}
-
 :root {
     --background-color: rgb(215, 225, 232);
 }
@@ -16,42 +12,77 @@ body {
     background-color: rgb(215, 225, 232);
 }
 
+/* Flexbox added for horizontal nav */
 nav {
     background-color: rgb(43, 85, 125);
-    padding: 20px;
+    padding: 1rem;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
 }
 
 nav a {
     color: white;
     display: block;
-    padding: 20px;
+    padding: 0.5rem;
+    text-decoration: none;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+/* Centering the page content */
+header,
+.grid,
+footer {
+    max-width: 840px;
+    margin: 0 auto;
 }
 
 h1 {
     color: rgb(34, 51, 36);
+    border-bottom: 2px solid rgb(34, 51, 36);
+    /* Added bottom border */
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
 }
 
-.profile-box {
-    width: 20rem;
+/* CSS Grid for Main and Aside */
+.grid {
+    display: grid;
+    align-items: center;
+}
+
+main {
+    grid-column: 2/3;
+    /* Puts main on the right */
     margin: 1rem;
-    border: 1px solid rgb(0 0 0/0.2);
-    padding: 1rem;
-    background-color: var(--background-color);
-    text-align: center;
-
-}
-
-p {
-    padding: 0;
 }
 
 aside {
     width: 20rem;
+    position: relative;
+    grid-column: 1/2;
+    /* Puts aside on the left */
+    grid-row: 1/2;
     margin: 1rem;
     border: 1px solid rgb(0 0 0/0.2);
     padding: 1rem;
-    background-color: var(--background-color) color: #333;
+    background-color: var(--background-color);
+    color: #333;
     text-align: center;
+}
+
+.profile-box {
+    width: 20rem;
+    margin: 1rem 0;
+    border: 1px solid rgb(0 0 0/0.2);
+    padding: 1rem;
+    background-color: var(--background-color);
+    text-align: center;
+}
+
+p {
+    padding: 0;
 }
 
 img {
@@ -63,12 +94,14 @@ footer {
     margin-top: 15px;
     border-top: 1px solid #000;
     text-align: center;
+    padding-top: 10px;
 }
 
-/* class selectors */
+/* Class Selectors */
 .box {
-    margin: 1rem;
-    border: 1 px solid rgba(0, 0, 0, .1);
+    margin: 1rem 0;
+    border: 1px solid rgba(0, 0, 0, .1);
+    /* Fixed typo: 1 px to 1px */
     padding: 1rem;
-    background-color: var(--background-color)
+    background-color: var(--background-color);
 }
